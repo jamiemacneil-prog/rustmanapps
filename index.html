@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Man Apps</title>
+<meta name="description" content="Rust Man Apps makes Day Glance, a calendar and tasks widget, and PDF Camera, for job site photos.">
+<link rel="canonical" href="https://rustmanapps.com/">
+<link rel="icon" href="images/day-glance.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; color: #23282e; background: #fff; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+  .top { background: #a8431f; color: #fff; padding: 64px 0 60px; }
+  h1 { margin: 0; font-size: clamp(38px, 7vw, 60px); line-height: 1.1; letter-spacing: -0.02em; }
+  .top p { margin: 14px 0 0; font-size: 21px; max-width: 32em; }
+  .app { display: flex; gap: 28px; padding: 48px 0; border-bottom: 1px solid #e3e5e8; }
+  .app img { width: 120px; height: 120px; border-radius: 26px; flex: none; }
+  h2 { margin: 0; font-size: 30px; line-height: 1.2; }
+  .app p { margin: 10px 0 18px; max-width: 34em; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  a { color: #a8431f; }
+  .links a { padding: 10px 20px; border: 2px solid #a8431f; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .links a:first-child { background: #a8431f; color: #fff; }
+  a:focus-visible { outline: 3px solid #23282e; outline-offset: 3px; }
+  footer.wrap { padding: 36px 22px 56px; font-size: 16px; }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 600px) { .top { padding: 44px 0 40px; } .app { flex-direction: column; gap: 18px; padding: 36px 0; } .app img { width: 88px; height: 88px; border-radius: 20px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Rust Man Apps</h1>
+  <p>Simple apps for your day and your job site. No ads.</p>
+</div></header>
+<main class="wrap">
+  <section class="app">
+    <img src="images/day-glance.png" alt="Day Glance icon">
+    <div>
+      <h2>Day Glance</h2>
+      <p>Your calendar, Google Tasks and Microsoft To Do together in one home-screen widget. For Android.</p>
+      <div class="links"><a href="dayglance/">About Day Glance</a><a href="https://play.google.com/store/apps/details?id=com.jamiemacneil.dayglance">Google Play</a></div>
+    </div>
+  </section>
+  <section class="app">
+    <img src="images/pdf-camera.png" alt="PDF Camera icon">
+    <div>
+      <h2>PDF Camera</h2>
+      <p>Take, label and organize job site photos, with a folder for every job in Google Drive or OneDrive. Built for contractors. For Android, iPhone and iPad.</p>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.PDF.Camera">Google Play</a><a href="https://apps.apple.com/ca/app/pdf-camera-x/id6786762964">App Store</a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Questions or help: <a href="mailto:rustmanapps@gmail.com">rustmanapps@gmail.com</a></p>
+  <p>Rust Man Apps, Ontario, Canada · <a href="dayglance/privacy.html">Day Glance privacy policy</a></p>
+</footer>
+</body>
+</html>
