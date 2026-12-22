@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rust Man Apps</title>
-<meta name="description" content="Rust Man Apps makes Day Glance, a calendar and tasks widget, and PDF Camera, for job site photos.">
+<meta name="description" content="Rust Man Apps makes Day Glance, PDF Camera, ComfortCalc and OnePartyLine.">
 <link rel="canonical" href="https://rustmanapps.com/">
 <link rel="icon" href="images/day-glance.png">
 <style>
@@ -16,6 +16,9 @@
   .top p { margin: 14px 0 0; font-size: 21px; max-width: 32em; }
   .app { display: flex; gap: 28px; padding: 48px 0; border-bottom: 1px solid #e3e5e8; }
   .app img { width: 120px; height: 120px; border-radius: 26px; flex: none; }
+  .app img.round { border-radius: 50%; }
+  .app:last-child { border-bottom: 0; }
+  footer.wrap { border-top: 1px solid #e3e5e8; }
   h2 { margin: 0; font-size: 30px; line-height: 1.2; }
   .app p { margin: 10px 0 18px; max-width: 34em; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -31,7 +34,7 @@
 <body>
 <header class="top"><div class="wrap">
   <h1>Rust Man Apps</h1>
-  <p>Simple apps for your day and your job site. No ads.</p>
+  <p>Simple apps for your day, your calls and your job site. No ads.</p>
 </div></header>
 <main class="wrap">
   <section class="app">
@@ -48,6 +51,22 @@
       <h2>PDF Camera</h2>
       <p>Take, label and organize job site photos, with a folder for every job in Google Drive or OneDrive. Built for contractors. For Android, iPhone and iPad.</p>
       <div class="links"><a href="https://play.google.com/store/apps/details?id=com.PDF.Camera">Google Play</a><a href="https://apps.apple.com/ca/app/pdf-camera-x/id6786762964">App Store</a></div>
+    </div>
+  </section>
+  <section class="app">
+    <img src="images/comfortcalc.png" alt="ComfortCalc icon">
+    <div>
+      <h2>ComfortCalc</h2>
+      <p>A quoting and presentation app for home comfort advisors. Build three options side by side, work out monthly payments and email the quote before you leave the kitchen table. For iPad, Windows, Mac and Android. You need a product key to use it.</p>
+      <div class="links"><a href="mailto:rustmanapps@gmail.com?subject=ComfortCalc%20demo">Ask for a demo</a><a href="https://comfortcalc.ca/">comfortcalc.ca</a></div>
+    </div>
+  </section>
+  <section class="app">
+    <img class="round" src="images/onepartyline.svg" alt="OnePartyLine icon">
+    <div>
+      <h2>OnePartyLine</h2>
+      <p>Records phone calls and meetings on an Android phone, writes the transcript and a summary, and backs everything up to your own Google Drive. It isn't in the app stores, but you can try the web page with made-up calls.</p>
+      <div class="links"><a href="https://jamiemacneil-prog.github.io/OnePartyLine/?demo">See a sample</a></div>
     </div>
   </section>
 </main>
