@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edison Minutes: Meeting Recorder and Notes</title>
+<meta name="description" content="Record a meeting and get the transcript, a summary, the decisions and a to-do list. For Android, iPhone and iPad.">
+<link rel="canonical" href="https://rustmanapps.com/edisonminutes/">
+<link rel="icon" href="images/icon-512.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c232b; background: #f6f4ef; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+  .top { background: #1c232b; color: #f3f1ec; padding: 52px 0 48px; }
+  .name { display: flex; gap: 22px; align-items: center; }
+  .name img { width: 96px; height: 96px; border-radius: 22px; border: 1px solid #3a4550; }
+  h1 { margin: 0; font-size: clamp(32px, 6vw, 48px); line-height: 1.15; }
+  .by { margin: 2px 0 0; font-size: 16px; color: #a9b0b8; }
+  .top a { color: #ffc247; }
+  .tag { margin: 26px 0 0; font-size: 22px; line-height: 1.45; max-width: 30em; }
+  .price { margin: 18px 0 0; font-size: 20px; }
+  .soon { display: inline-block; margin: 24px 0 0; padding: 10px 20px; border-radius: 12px; background: #ffc247; color: #1c232b; font-weight: 700; }
+  .shots { display: flex; gap: 16px; overflow-x: auto; padding: 36px 0 20px; }
+  .shots img { width: 230px; height: auto; border-radius: 26px; border: 1px solid #d9d4c8; flex: none; }
+  h2 { margin: 40px 0 8px; font-size: 27px; line-height: 1.25; }
+  p, li { max-width: 40em; }
+  ul, ol { padding-left: 22px; margin: 8px 0; } li { margin: 6px 0; }
+  a { color: #8a5a00; }
+  a:focus-visible, .shots:focus-visible { outline: 3px solid #8a5a00; outline-offset: 3px; }
+  .pad { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; margin-top: 44px; }
+  .pad h2 { margin-top: 0; }
+  .pad img { width: 100%; height: auto; border-radius: 18px; border: 1px solid #d9d4c8; }
+  footer { margin: 56px 0 40px; padding-top: 18px; border-top: 1px solid #ddd8cc; font-size: 16px; color: #5d646c; }
+  @media (max-width: 640px) { .top { padding: 34px 0; } .name img { width: 72px; height: 72px; border-radius: 17px; } .tag { font-size: 19px; } .pad { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="name"><img src="images/icon-512.png" alt="" width="96" height="96"><div><h1>Edison Minutes</h1><p class="by">by <a href="/">Rust Man Apps</a></p></div></div>
+  <p class="tag">Record the meeting and get the notes: a summary, what was decided, and who said they'd do what.</p>
+  <p class="price"><strong>Free for 1 month</strong>, then $14.99 per year.</p>
+  <p class="soon">Coming to Google Play and the App Store</p>
+</div></header>
+<main class="wrap">
+<div class="shots" tabindex="0" role="region" aria-label="Pictures of the app">
+  <img src="images/1.png" alt="The first page, with a Start meeting button and a list of meetings" width="552" height="1200">
+  <img src="images/2.png" alt="A meeting being recorded, with Stop and Highlight buttons" width="552" height="1200">
+  <img src="images/3.png" alt="The lock screen, with a timer and Stop and Highlight buttons" width="552" height="1200">
+  <img src="images/4.png" alt="A finished meeting with its summary, decisions and to-do list" width="552" height="1200">
+  <img src="images/5.png" alt="Highlights and the transcript, with the time of each line" width="552" height="1200">
+</div>
+<h2>How it works</h2>
+<ol>
+  <li><strong>Press Start</strong> and put your phone or tablet on the table. It keeps recording with the screen locked.</li>
+  <li><strong>Tap Highlight</strong> when something matters, so you can find that moment later.</li>
+  <li><strong>Press Stop.</strong> Your device writes the transcript, and then the summary, decisions and to-do list appear.</li>
+</ol>
+<div class="pad">
+  <div>
+    <h2>Find what was said</h2>
+    <ul>
+      <li>Tap a line of the transcript to hear that part again</li>
+      <li>Jump straight to your highlights</li>
+      <li>Share the summary alone, or with the whole transcript</li>
+      <li>Rename a meeting, or delete it for good</li>
+      <li>Follows your light or dark setting</li>
+    </ul>
+  </div>
+  <img src="images/ipad.png" alt="Edison Minutes on an iPad, with the list of meetings beside an open one" width="896" height="1300">
+</div>
+<h2>Your recordings stay with you</h2>
+<p>The sound is never sent to us. Your phone or tablet turns it into text by itself. Summaries are up to you: if you turn them on, the text of each meeting goes through our server to Claude, an AI made by Anthropic, which writes the notes. Our server doesn't keep the text. The <a href="privacy.html">privacy policy</a> has the details.</p>
+<p>There are no ads and no account to make.</p>
+<h2>Price</h2>
+<p>Edison Minutes is free for the first month, then $14.99 per year. You'll subscribe through Google Play or the App Store, and you can cancel there at any time.</p>
+<p>If you don't subscribe after the free month, you can still open, play and share the meetings you have. You need a subscription to record new ones.</p>
+<h2>Good to know</h2>
+<ul>
+  <li>Tell people when you record them. In many places the law asks you to.</li>
+  <li>Edison Minutes records meetings in person. It doesn't record phone calls.</li>
+  <li>Transcripts and AI summaries can contain mistakes, so check anything important.</li>
+  <li>The Android app needs Android 14 or newer and one download of about 660 MB for transcripts, which are in English for now. The iPhone and iPad app needs iOS 26 or newer, and its transcripts work in several languages.</li>
+</ul>
+<footer>Edison Minutes by Rust Man Apps · Questions or help: <a href="mailto:info@rustmanapps.com">info@rustmanapps.com</a> · <a href="privacy.html">Privacy policy</a></footer>
+</main>
+</body>
+</html>
