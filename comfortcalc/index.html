@@ -29,6 +29,9 @@
   .top a:focus-visible { outline-color: #fff; }
   footer { margin-top: 48px; border-top: 1px solid #dfe3ea; padding: 24px 0 48px; font-size: 16px; }
   .shot { margin: 32px 0 0; } .shot img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; margin-top: 24px; } .pair .shot { margin: 0; }
+  .shot img { box-shadow: 0 0 0 1px #dfe3ea; } .shot a { display: block; border-radius: 14px; } figcaption strong { color: #1f2733; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
   figcaption { margin-top: 8px; font-size: 16px; color: #5a6475; }
 </style>
 </head>
@@ -40,7 +43,7 @@
   <p class="note">For companies that sell heating, cooling and water equipment. Runs on iPad, Windows, Mac and Android.</p>
 </div></header>
 <main class="wrap">
-<figure class="shot"><img src="images/heat-pump.jpg" alt="A 3D cutaway of a house with a furnace, ductwork, water heater and an outdoor heat pump" width="1600" height="994"><figcaption>The 3D system diagram, showing a heat pump heating the house on a fall day</figcaption></figure>
+<figure class="shot"><a href="images/calculator.jpg"><img src="images/calculator.jpg" alt="The calculator with a furnace and a water heater picked and the monthly payment at the bottom" width="1600" height="1118"></a><figcaption><strong>The calculator.</strong> Pick the equipment and the monthly payment shows right away.</figcaption></figure>
 <h2>What your advisors get</h2>
 <ul>
   <li><strong>Good, Better, Best:</strong> build three options side by side and let the homeowner choose</li>
@@ -50,7 +53,29 @@
   <li><strong>A quote email:</strong> sends a PDF of the quote with the product brochures, and a follow-up two days later</li>
   <li><strong>Works with no signal:</strong> quotes stay on the device and sync when you're back online</li>
 </ul>
-<figure class="shot"><img src="images/x-ray.jpg" alt="The same house in winter, with the equipment see-through and the furnace heating" width="1600" height="994"><figcaption>X-ray view, with the furnace taking over on a cold winter day</figcaption></figure>
+<h2>Build the quote together</h2>
+<div class="pair">
+<figure class="shot"><a href="images/good-better-best.jpg"><img src="images/good-better-best.jpg" alt="Three quotes side by side, each with equipment, warranty and monthly payment" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Good, Better, Best.</strong> Three choices side by side.</figcaption></figure>
+<figure class="shot"><a href="images/review-quote.jpg"><img src="images/review-quote.jpg" alt="A finished quote with product pictures, price, tax, rebate and monthly payment" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Review Quote.</strong> A clean quote to show the homeowner, then save or email.</figcaption></figure>
+</div>
+<h2>Show them the numbers</h2>
+<div class="pair">
+<figure class="shot"><a href="images/overpayment.jpg"><img src="images/overpayment.jpg" alt="The Overpayment screen showing what an old system costs each month" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Overpayment.</strong> What the old, inefficient system costs them each month.</figcaption></figure>
+<figure class="shot"><a href="images/rentbuy.jpg"><img src="images/rentbuy.jpg" alt="A chart comparing the cost of renting with the cost of buying over 15 years" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Rent vs. Buy.</strong> What a rental adds up to over the years.</figcaption></figure>
+<figure class="shot"><a href="images/amort.jpg"><img src="images/amort.jpg" alt="A loan broken down into payments, interest and balance" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Amortization.</strong> Compare financing programs, with every payment laid out.</figcaption></figure>
+<figure class="shot"><a href="images/generator.jpg"><img src="images/generator.jpg" alt="A list of appliances with watts and the generator size needed" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Generator.</strong> Tick what they want to keep running and see the size they need.</figcaption></figure>
+</div>
+<h2>Explain how it works</h2>
+<figure class="shot"><a href="images/diagram-3d.jpg"><img src="images/diagram-3d.jpg" alt="A 3D cutaway of a house with a furnace, ductwork, water heater and an outdoor heat pump" width="1600" height="1118" loading="lazy"></a><figcaption><strong>System Diagram 3D.</strong> Spin the house around, or ride the air through the ducts.</figcaption></figure>
+<div class="pair">
+<figure class="shot"><a href="images/x-ray.jpg"><img src="images/x-ray.jpg" alt="The same house in winter, with the equipment see-through and the furnace heating" width="1600" height="1118" loading="lazy"></a><figcaption><strong>X-ray.</strong> See inside the furnace as it takes over on a cold day.</figcaption></figure>
+<figure class="shot"><a href="images/diagram.jpg"><img src="images/diagram.jpg" alt="A labelled drawing of a home heating and cooling system" width="1600" height="1118" loading="lazy"></a><figcaption><strong>System Diagram.</strong> Every part of the system, numbered. Tap one to learn about it.</figcaption></figure>
+<figure class="shot"><a href="images/guide.jpg"><img src="images/guide.jpg" alt="A guide page comparing a standard tank, a heat pump tank and a tankless water heater" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Guide.</strong> Your own presentation pages, ready to show.</figcaption></figure>
+<figure class="shot"><a href="images/regen.jpg"><img src="images/regen.jpg" alt="Water hardness by Ontario city beside a water softener calculator" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Regeneration.</strong> Water hardness by Ontario city, and how long a bag of salt lasts.</figcaption></figure>
+</div>
+<h2>Pick up where you left off</h2>
+<figure class="shot"><a href="images/quotes.jpg"><img src="images/quotes.jpg" alt="A list of saved quotes with customer, equipment and payment" width="1600" height="1118" loading="lazy"></a><figcaption><strong>Saved Quotes.</strong> Find a customer, open their quote and carry on.</figcaption></figure>
+<p>These pictures are from the demo, so the products, prices and customers are made up. <a href="demo/">Try the demo yourself</a>.</p>
 <h2>Set up for your business</h2>
 <ul>
   <li>Your prices, products, financing partners and branding</li>
