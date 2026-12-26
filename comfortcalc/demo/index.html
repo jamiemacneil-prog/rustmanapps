@@ -3981,6 +3981,32 @@
 .lkp img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;display:block}
 .lkp .lk-note{flex:none;width:min(820px,calc(100% - 28px));box-sizing:border-box;margin:8px 0 14px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
 @media(max-width:600px){.lk{margin:0 -20px}.lk-note{padding:12px 14px}}
+#menuBtn{position:relative}
+#menuBtn::after{content:'MENU';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff;color:#14213d;font:800 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;padding:3px 5px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#mh{position:fixed;z-index:900;width:min(290px,calc(100vw - 96px));box-sizing:border-box;background:#a8431f;color:#fff;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#mh::before{content:'';position:absolute;left:-9px;top:22px;border:10px solid transparent;border-left:0;border-right-color:#a8431f}
+#mh b{display:block;font-size:18px}#mh button{margin-top:8px;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font:700 15px/1 inherit;font-family:inherit;background:#fff;color:#a8431f}
+#mr{position:fixed;z-index:899;border-radius:18px;pointer-events:none;border:4px solid #ff9142;animation:mr 1.2s ease-out infinite}
+@keyframes mr{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){#mr{animation:none}}
+#vg{position:fixed;inset:0;z-index:5000;background:rgba(8,12,24,.82);display:flex;align-items:center;justify-content:center;padding:14px}
+#vg[hidden],#mh[hidden],#mr[hidden],#vgBtn[hidden]{display:none}
+#vg>div{width:min(1150px,100%,calc((100vh - 170px)*1.43));background:#fff;color:#14213d;border-radius:18px;padding:14px;box-sizing:border-box}
+#vg h2{margin:0 0 10px;font-size:20px;line-height:1.2}
+#vg video{display:block;width:100%;height:auto;aspect-ratio:1500/1050;border-radius:10px;background:#14213d}
+#vg .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-size:15px}
+#vg .row span{flex:1 1 180px}
+#vg button,.lk-note button{border:0;border-radius:10px;padding:12px 20px;min-height:44px;font:700 16px/1.1 inherit;font-family:inherit;background:#a8431f;color:#fff;cursor:pointer}
+.lk-note button{background:#14213d}
+#dbar{display:flex;gap:10px;align-items:center;margin-left:14px}
+#vgBtn,.enddemo{box-sizing:border-box;border:0;border-radius:999px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px;line-height:1;font-family:inherit;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#vgBtn{background:#a8431f;color:#fff}
+.enddemo,.lk-note a.enddemo{background:#fff;color:#14213d;border:2px solid #14213d}
+.lk-note a.enddemo{border-radius:10px;font-size:16px}
+.guide-mode #dbar{position:fixed;z-index:60;left:14px;bottom:14px;margin:0}
+.guide-mode #vgBtn,.guide-mode #dbar .enddemo{box-shadow:0 3px 14px rgba(0,0,0,.4)}
+#dbar.pic{display:none}
+@media(max-width:600px){.header-brand{flex-wrap:wrap}.header-brand #dbar{flex:1 0 100%;margin:8px 0 0}}
 </style>
 </head>
 <body>
@@ -4133,7 +4159,7 @@
 <div id="demoCard" role="dialog" aria-modal="true" aria-labelledby="demoH"><div>
 <img src="media/rustman.svg" alt="Rust Man Apps">
 <h1 id="demoH">Try ComfortCalc</h1>
-<p>Build a quote and see how it works. Some screens are a picture or a short video. The products, prices, lenders, rebates and customers are all made up.</p>
+<p>Build a quote and see how it works. Every screen has a short video that shows you how. The products, prices, lenders, rebates and customers are all made up.</p>
 <p>Nothing you type leaves this device, and no emails are sent.</p>
 <div class="row"><button type="button" onclick="demoStart(false)">Start the demo</button><button type="button" class="alt" onclick="demoStart(true)">Take the 1-minute tour</button></div>
 </div></div>
@@ -4158,7 +4184,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
         <h2 id="headerTitle" style="margin:0;">ComfortCalc Demo</h2>
         <span id="status" style="color:var(--muted); font-size:13px;">Loading price book...</span>
         <span id="outboxBadge" class="outbox-badge" role="button" onclick="flushOutbox(true)"></span>
-      </div>
+      </div><div id="dbar"><button type="button" id="vgBtn" onclick="openVideoGuide(currentTab)">&#9654; Watch the video</button><a class="enddemo" href="https://rustmanapps.com/" onclick="endDemo()">End Demo</a></div>
     </div>
     <div id="guideSectionPills" class="pills"></div>
     <div id="headerActions" class="header-actions">
@@ -4279,10 +4305,10 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
     </div>
   </section>
   <section id="tab-diagram" class="app-tab"><div class="lkp" style="background:#fff"><img data-tab="diagram" data-src="media/picture-diagram.jpg" alt="System Diagram">
-    <div class="lk-note"><span><b>This is a picture.</b> In the full ComfortCalc the air moves, and you can tap every part.</span><a href="mailto:info@rustmanapps.com?subject=ComfortCalc%20demo">Ask for a full demo</a></div></div>
+    <div class="lk-note"><span><b>This is a picture.</b> In the full ComfortCalc the air moves, and you can tap every part.</span><button type="button" onclick="openVideoGuide('diagram')">Watch the video</button><a href="mailto:info@rustmanapps.com?subject=ComfortCalc%20demo">Ask for a full demo</a><a class="enddemo" href="https://rustmanapps.com/" onclick="endDemo()">End Demo</a></div></div>
   </section>
   <section id="tab-diagram3d" class="app-tab"><div class="lkp"><img data-tab="diagram3d" data-src="media/picture-diagram3d.jpg" alt="System Diagram 3D">
-    <div class="lk-note"><span><b>This is a picture.</b> The full ComfortCalc turns, moves and flies you through the ducts.</span><a href="mailto:info@rustmanapps.com?subject=ComfortCalc%20demo">Ask for a full demo</a></div></div>
+    <div class="lk-note"><span><b>This is a picture.</b> The full ComfortCalc turns, moves and flies you through the ducts.</span><button type="button" onclick="openVideoGuide('diagram3d')">Watch the video</button><a href="mailto:info@rustmanapps.com?subject=ComfortCalc%20demo">Ask for a full demo</a><a class="enddemo" href="https://rustmanapps.com/" onclick="endDemo()">End Demo</a></div></div>
   </section>
   <section id="tab-overpayment" class="app-tab"><button type="button" id="opBackReview" class="jump-btn corner-jump" hidden onclick="returnToReview()">Return to Review Quote <span aria-hidden="true">&rsaquo;</span></button>
     <div class="lk"><video data-tab="overpayment" data-src="media/video-overpayment.mp4" poster="media/video-overpayment.jpg" controls muted playsinline preload="none" aria-label="Video: how Overpayment works"></video>
@@ -9835,11 +9861,51 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
         .getInitialData(true);
     }
   </script>
+<div id="mr" hidden></div>
+<div id="mh" role="status" hidden><b>This is the menu</b>Tap the house icon to see every screen. Each one starts with a short video.<br><button type="button" onclick="menuHintDone()">Got it</button></div>
+<div id="vg" role="dialog" aria-modal="true" aria-labelledby="vgH" hidden><div><h2 id="vgH"></h2><video controls muted playsinline preload="none"></video><div class="row"><span id="vgT"></span><button type="button" id="vgX" onclick="closeVideoGuide()"></button></div></div></div>
 <script>
+const VIDEO_GUIDES = {"calculator": "Calculator", "guide": "Guide", "rebates": "Rebates", "photos": "Photos", "quotes": "Saved Quotes", "settings": "Settings", "diagram": "System Diagram", "diagram3d": "System Diagram 3D"}, videoSeen = {};
+let menuHintOff = false;
+function endDemo() { try { sessionStorage.removeItem('cc_demo_seen'); sessionStorage.removeItem('cc_demo_menu'); } catch (e) {} }
+try { menuHintOff = !!sessionStorage.getItem('cc_demo_menu'); } catch (e) {}
+function menuHintDone() { menuHintOff = true; try { sessionStorage.setItem('cc_demo_menu', '1'); } catch (e) {} menuHintPlace(); }
+function menuHintPlace() {
+  const h = document.getElementById('mh'), r = document.getElementById('mr'), b = document.getElementById('menuBtn').getBoundingClientRect();
+  const show = !menuHintOff && tourStep < 0 && b.width > 0 && document.getElementById('demoCard').hidden && document.getElementById('vg').hidden && !document.querySelector('.boot-curtain:not(.gone):not([hidden])')?.offsetWidth;
+  h.hidden = r.hidden = !show;
+  if (!show) return;
+  h.style.left = b.right + 20 + 'px'; h.style.top = Math.max(6, b.top + b.height / 2 - 32) + 'px';
+  Object.assign(r.style, { left: b.left - 6 + 'px', top: b.top - 6 + 'px', width: b.width + 4 + 'px', height: b.height + 4 + 'px' });
+}
+setInterval(menuHintPlace, 250);
+{ const base = toggleMenu; toggleMenu = function () { base(); if (tourStep < 0) menuHintDone(); }; }
+function openVideoGuide(tab) {
+  if (!VIDEO_GUIDES[tab]) return;
+  videoSeen[tab] = 1;
+  const box = document.getElementById('vg'), v = box.querySelector('video'), pic = tab.startsWith('diagram');
+  document.getElementById('vgH').textContent = 'How it works: ' + VIDEO_GUIDES[tab];
+  document.getElementById('vgT').textContent = pic ? 'In this demo the screen behind this is a picture.' : 'You can try this screen yourself.';
+  document.getElementById('vgX').textContent = pic ? 'Close the video' : 'Try it yourself';
+  v.poster = 'media/video-' + tab + '.jpg'; v.src = 'media/video-' + tab + '.mp4';
+  closeMenu(); box.hidden = false; document.getElementById('vgX').focus({ preventScroll: true });
+  const p = v.play(); if (p) p.catch(() => {});
+}
+function closeVideoGuide() { const box = document.getElementById('vg'), v = box.querySelector('video'); v.pause(); v.removeAttribute('src'); v.load(); box.hidden = true; }
+document.getElementById('vg').addEventListener('click', e => { if (e.target.id === 'vg') closeVideoGuide(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('vg').hidden) closeVideoGuide(); });
+document.getElementById('sideMenu').addEventListener('click', e => {
+  const b = e.target.closest('.menu-item[data-tab]'); if (!b || tourStep >= 0) return;
+  const t = b.dataset.tab;
+  if (!VIDEO_GUIDES[t]) closeMenu(); else if (!videoSeen[t]) openVideoGuide(t);
+});
 {
   const base = switchTab;
   switchTab = function (tab, ...rest) {
     const out = base.call(this, tab, ...rest);
+    (document.body.classList.contains('guide-mode') ? document.body : document.querySelector('.header-brand')).append(document.getElementById('dbar'));
+    document.getElementById('dbar').classList.toggle('pic', tab.startsWith('diagram'));
+    document.getElementById('vgBtn').hidden = !VIDEO_GUIDES[tab] || tab.startsWith('diagram');
     document.querySelectorAll('.lk video').forEach(v => {
       if (v.dataset.tab !== tab) { v.pause(); return; }
       if (!v.src) v.src = v.dataset.src;
