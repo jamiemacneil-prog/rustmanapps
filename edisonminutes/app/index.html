@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Edison Minutes: your meetings</title>
+<link rel="icon" href="../images/icon-512.png">
+<link rel="apple-touch-icon" href="../images/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=20261225-3">
+</head>
+<body>
+<header>
+  <a href="../" aria-label="About Edison Minutes"><img src="../images/icon-512.png" alt="" width="40" height="40"></a><h1>Edison Minutes <small style="display:block;font-size:13px;color:var(--dim)">by Rust Man Apps</small></h1>
+  <input id="search" type="search" placeholder="Search your meetings" aria-label="Search your meetings">
+  <button id="account" class="quiet" hidden>Sign out</button>
+</header>
+<section id="welcome" hidden>
+  <h2>Your meetings</h2>
+  <p id="message">Sign in with the Google account you connected in the Edison Minutes app.</p>
+  <button id="signin" class="primary">Sign in with Google</button>
+  <p><a href="?demo">Try it with sample meetings</a></p>
+  <p>by Rust Man Apps · <a href="../privacy.html">Privacy policy</a></p>
+</section>
+<main id="main" hidden>
+  <div id="side">
+    <select id="filter" aria-label="Show"><option value="all">All meetings</option></select>
+    <nav id="list" aria-label="Meetings"></nav>
+  </div>
+  <article id="meeting">
+    <div id="panel">
+      <button id="back" class="quiet">‹ Back</button>
+      <div id="head"><h2 id="who"></h2><button id="star" class="quiet" aria-label="Star" aria-pressed="false">☆</button><button id="rename" class="quiet">Edit</button></div>
+      <p id="when"></p>
+      <div id="chips"></div>
+      <div id="status" role="status"></div>
+      <div id="view"></div>
+    </div>
+    <div id="controls">
+      <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Position">
+      <div class="times"><span id="now">00:00</span><span id="left">-00:00</span></div>
+      <div class="buttons">
+        <div class="tabs" role="group" aria-label="View">
+          <button data-view="audio">Audio</button><button data-view="transcript">Transcript</button><button data-view="summary">Summary</button><button data-view="marks">Highlights</button>
+        </div>
+        <button id="rew" class="round" aria-label="Back 5 seconds">−5</button>
+        <button id="play" class="round big" aria-label="Play">▶</button>
+        <button id="fwd" class="round" aria-label="Forward 10 seconds">+10</button>
+        <button id="mark" class="quiet">Highlight</button>
+        <button id="speed" class="quiet" aria-label="Playback speed">1.0×</button>
+        <button id="download" class="quiet">Download</button>
+      </div>
+    </div>
+  </article>
+</main>
+<dialog id="edit" aria-label="Edit meeting">
+  <form method="dialog" autocomplete="off">
+    <label>Name <input name="name"></label>
+    <label>Folder <input name="folder" list="folders" placeholder="Pick one or type a new name"></label>
+    <datalist id="folders"></datalist>
+    <label>Tags, separated by commas <input name="tags" placeholder="quote, follow up"></label>
+    <p id="used"></p>
+    <div><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary">Save</button></div>
+  </form>
+</dialog>
+<dialog id="marker" aria-label="Highlight">
+  <form method="dialog" autocomplete="off">
+    <h2></h2>
+    <p id="said"></p>
+    <label>Highlight name <input name="name"></label>
+    <label>Tag (optional) <input name="tag" list="marktags"></label>
+    <datalist id="marktags"></datalist>
+    <div><button type="button" id="unmark" class="quiet">Remove</button><button type="button" id="later" class="quiet">Cancel</button><button class="primary">Save</button></div>
+  </form>
+</dialog>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="app.js?v=20261225-3"></script>
+</body>
+</html>

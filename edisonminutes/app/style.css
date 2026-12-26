@@ -1,0 +1,81 @@
+:root { color-scheme: dark; --bg:#12161b; --card:#1e252d; --on:#313a44; --panel:#1e252d; --text:#f3f1ec; --dim:#a9b0b8; --amber:#ffc247; --ink:#1c232b; --edge:#56616d; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/1.5 "Google Sans", Roboto, system-ui, sans-serif; }
+header img { display: block; border-radius: 10px; }
+header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; }
+h1 { font-size: 22px; font-weight: 500; margin: 0; }
+h2 { font-size: 22px; font-weight: 500; margin: 0; overflow-wrap: anywhere; }
+#search { flex: 1; max-width: 800px; min-width: 0; margin: 0 auto; padding: 12px 18px; font: inherit; color: inherit; background: var(--card); border: 0; border-radius: 14px; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+a { color: var(--amber); }
+.quiet { background: none; border: 1px solid var(--edge); border-radius: 20px; padding: 6px 14px; }
+.primary { background: var(--amber); color: var(--ink); border-radius: 24px; padding: 12px 24px; font-weight: 500; }
+#welcome { margin: auto; text-align: center; padding: 24px; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 340px 1fr; gap: 24px; padding: 0 16px 16px; }
+#side { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+#list { overflow-y: auto; }
+#list h3 { font-size: 17px; font-weight: 500; margin: 16px 4px 8px; }
+#list h3:first-child { margin-top: 0; }
+#list button { display: block; width: 100%; text-align: left; background: var(--card); border-radius: 20px; padding: 16px 18px; margin-bottom: 8px; outline-offset: -2px; }
+#list button[aria-current=true] { background: var(--on); }
+#list strong { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list span { display: flex; justify-content: space-between; color: var(--dim); font-size: 14px; }
+#list small { display: block; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#meeting { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--panel); border-radius: 28px; padding: 20px 22px; }
+#head { display: flex; align-items: flex-start; gap: 8px; }
+#who { flex: 1; min-width: 0; cursor: pointer; }
+#star[aria-pressed=true] { color: var(--amber); }
+#chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#chips:empty { display: none; }
+#chips button { padding: 2px 12px; font-size: 14px; overflow-wrap: anywhere; }
+#status { color: var(--dim); font-size: 14px; min-height: 21px; margin-bottom: 8px; }
+#status button { margin-left: 8px; padding: 2px 12px; }
+#filter { font: inherit; color: inherit; background: var(--card); border: 0; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; width: 100%; flex: none; }
+dialog { width: min(440px, calc(100vw - 24px)); background: var(--panel); color: inherit; border: 0; border-radius: 24px; padding: 24px; }
+dialog::backdrop { background: #000a; }
+dialog label { display: block; margin-bottom: 14px; color: var(--dim); }
+dialog input { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--edge); border-radius: 10px; padding: 8px 12px; }
+dialog div { display: flex; justify-content: flex-end; gap: 10px; }
+#used { margin: 0 0 14px; color: var(--dim); font-size: 14px; }
+.mark { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 8px; align-items: center; padding: 8px; }
+#unmark { margin-right: auto; }
+#said { margin: 4px 0 14px; color: var(--dim); }
+#said:empty { margin: 0 0 14px; }
+.mark .name { text-align: left; background: var(--bg); border: 1px solid var(--edge); border-radius: 10px; padding: 8px 12px; min-width: 0; overflow-wrap: anywhere; }
+.mark .name.empty { color: var(--dim); }
+.mark .name i { font-style: normal; color: var(--amber); margin-left: 8px; }
+.mark small { grid-column: 2; color: var(--dim); }
+.said { display: flex; align-items: flex-start; gap: 8px; border-left: 4px solid transparent; }
+.said.marked { border-color: var(--amber); background: #ffc2471f; }
+.said .quiet { flex: none; margin: 6px 8px 0 0; padding: 2px 10px; font-size: 13px; color: var(--dim); }
+#mark { border-color: var(--amber); color: var(--amber); }
+button:disabled { opacity: .5; cursor: default; }
+#when { margin: 0 0 12px; color: var(--dim); }
+#back { display: none; align-self: flex-start; margin-bottom: 12px; }
+#view { flex: 1; min-height: 0; overflow-y: auto; }
+#view canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+#view .line { display: grid; grid-template-columns: 60px 1fr; width: 100%; text-align: left; background: none; padding: 6px 8px; border-radius: 10px; }
+#view .line time { color: var(--dim); }
+#view .line.on { background: #3a4550; }
+#view p { max-width: 70ch; white-space: pre-wrap; }
+#view h3 { font-size: 17px; font-weight: 500; margin: 20px 0 4px; }
+#view ul { max-width: 70ch; margin: 0; padding-left: 22px; }
+#view li { margin: 6px 0; overflow-wrap: anywhere; }
+#controls { padding-top: 16px; }
+#seek { width: 100%; accent-color: var(--amber); margin: 0; }
+.times, .buttons { display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.buttons { justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.tabs { display: flex; border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; margin-right: 12px; }
+.tabs button { background: none; padding: 8px 14px; outline-offset: -3px; }
+.tabs button[aria-pressed=true] { background: var(--amber); color: var(--ink); }
+.round { width: 64px; height: 64px; border-radius: 32px; background: #ffe3a8; color: var(--ink); font-weight: 600; }
+.big { width: 96px; background: var(--amber); font-size: 24px; }
+@media (max-width: 760px) {
+  header { padding: 12px; } h1 { display: none; }
+  main { grid-template-columns: 1fr; padding: 0 12px 12px; }
+  main.open #side, main:not(.open) #meeting { display: none; }
+  #back { display: block; } .tabs { margin: 0; width: 100%; } .tabs button { flex: 1; padding: 8px 4px; font-size: 15px; }
+}
