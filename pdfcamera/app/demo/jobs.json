@@ -1,0 +1,205 @@
+[
+ {
+  "id": "sample-1",
+  "name": "Alex Carter - 12 Sample Street",
+  "modified": "2026-12-22T15:40",
+  "files": [
+   {
+    "id": "01.pdf",
+    "name": "Alex Carter - 01. - Site Pics.pdf",
+    "folder": "",
+    "size": 761694
+   },
+   {
+    "id": "02.pdf",
+    "name": "Alex Carter - 02. - Drivers Licence.pdf",
+    "folder": "",
+    "size": 53917
+   },
+   {
+    "id": "03.pdf",
+    "name": "Alex Carter - 03. - Void Cheque - PAP.pdf",
+    "folder": "",
+    "size": 53799
+   },
+   {
+    "id": "04.pdf",
+    "name": "Alex Carter - 09.1. - Scan.pdf",
+    "folder": "",
+    "size": 116769
+   },
+   {
+    "id": "05.pdf",
+    "name": "Alex Carter - 10. - Measure the closet.pdf",
+    "folder": "",
+    "size": 172770
+   },
+   {
+    "id": "06.pdf",
+    "name": "Alex Carter - 11. - Before and After.pdf",
+    "folder": "",
+    "size": 112129
+   },
+   {
+    "id": "07.pdf",
+    "name": "Alex Carter - 12. - Completed Project.pdf",
+    "folder": "",
+    "size": 437943
+   },
+   {
+    "id": "08.pdf",
+    "name": "Alex Carter - 99.1 - Furnace Far.pdf",
+    "folder": "Rebate",
+    "size": 177789
+   },
+   {
+    "id": "09.pdf",
+    "name": "Alex Carter - 99.2 - Furnace Plate.pdf",
+    "folder": "Rebate",
+    "size": 93463
+   },
+   {
+    "id": "10.pdf",
+    "name": "Alex Carter - 99.3 - A-C Far.pdf",
+    "folder": "Rebate",
+    "size": 257012
+   },
+   {
+    "id": "11.pdf",
+    "name": "Alex Carter - 99.4 - A-C Plate.pdf",
+    "folder": "Rebate",
+    "size": 150957
+   }
+  ]
+ },
+ {
+  "id": "sample-2",
+  "name": "Morgan Lee - 48 Example Avenue",
+  "modified": "2026-12-18T11:05",
+  "files": [
+   {
+    "id": "12.jpg",
+    "name": "Morgan Lee - 01.1. - Site Pics.jpg",
+    "folder": "",
+    "size": 139194
+   },
+   {
+    "id": "13.jpg",
+    "name": "Morgan Lee - 01.2. - Site Pics.jpg",
+    "folder": "",
+    "size": 103603
+   },
+   {
+    "id": "14.jpg",
+    "name": "Morgan Lee - 01.3. - Site Pics.jpg",
+    "folder": "",
+    "size": 173781
+   },
+   {
+    "id": "15.jpg",
+    "name": "Morgan Lee - 01.4. - Site Pics.jpg",
+    "folder": "",
+    "size": 172572
+   },
+   {
+    "id": "16.jpg",
+    "name": "Morgan Lee - 10. - Leak at this fitting.jpg",
+    "folder": "",
+    "size": 145225
+   },
+   {
+    "id": "17.pdf",
+    "name": "Morgan Lee - 11. - Before and After.pdf",
+    "folder": "",
+    "size": 104248
+   },
+   {
+    "id": "18.jpg",
+    "name": "Morgan Lee - 11.1. - Before - Water heater.jpg",
+    "folder": "",
+    "size": 128333
+   },
+   {
+    "id": "19.jpg",
+    "name": "Morgan Lee - 11.1. - After - Water heater.jpg",
+    "folder": "",
+    "size": 138259
+   },
+   {
+    "id": "20.jpg",
+    "name": "Morgan Lee - 12.1. - Completed Project.jpg",
+    "folder": "",
+    "size": 138926
+   },
+   {
+    "id": "21.jpg",
+    "name": "Morgan Lee - 12.2. - Completed Project.jpg",
+    "folder": "",
+    "size": 174570
+   }
+  ]
+ },
+ {
+  "id": "sample-3",
+  "name": "Jordan Smith - 7 Maple Court",
+  "modified": "2026-12-09T09:20",
+  "files": [
+   {
+    "id": "22.pdf",
+    "name": "Jordan Smith - 01. - Site Pics.pdf",
+    "folder": "",
+    "size": 428908
+   },
+   {
+    "id": "23.pdf",
+    "name": "Jordan Smith - 10.1. - Pad is level.pdf",
+    "folder": "",
+    "size": 190701
+   },
+   {
+    "id": "24.pdf",
+    "name": "Jordan Smith - 10.2. - Replace line cover.pdf",
+    "folder": "",
+    "size": 188391
+   }
+  ]
+ },
+ {
+  "id": "sample-4",
+  "name": "Taylor Brown - 230 Oak Lane",
+  "modified": "2026-11-27T14:15",
+  "files": [
+   {
+    "id": "25.jpg",
+    "name": "Taylor Brown - 01.1. - Site Pics.jpg",
+    "folder": "",
+    "size": 174071
+   },
+   {
+    "id": "26.jpg",
+    "name": "Taylor Brown - 01.2. - Site Pics.jpg",
+    "folder": "",
+    "size": 168953
+   },
+   {
+    "id": "27.jpg",
+    "name": "Taylor Brown - 12.1. - Completed Project.jpg",
+    "folder": "",
+    "size": 174253
+   }
+  ]
+ },
+ {
+  "id": "sample-5",
+  "name": "Casey Wilson - 9 Birch Road",
+  "modified": "2026-11-14T10:30",
+  "files": [
+   {
+    "id": "28.pdf",
+    "name": "Casey Wilson - 01. - Site Pics.pdf",
+    "folder": "",
+    "size": 325615
+   }
+  ]
+ }
+]

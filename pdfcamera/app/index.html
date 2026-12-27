@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PDF Camera x: your projects</title>
+<link rel="icon" href="../../images/pdf-camera.png">
+<link rel="apple-touch-icon" href="../../images/pdf-camera.png">
+<link rel="stylesheet" href="style.css?v=20261226">
+</head>
+<body>
+<header>
+  <a href="../" aria-label="About PDF Camera x"><img src="../../images/pdf-camera.png" alt="" width="44" height="44"></a>
+  <h1>PDF Camera x <small>by Rust Man Apps</small></h1>
+  <input id="search" type="search" placeholder="Search by customer or address" aria-label="Search by customer or address" hidden>
+  <button id="account" hidden>Sign out</button>
+</header>
+<section id="welcome">
+  <h2>Your projects, on your computer</h2>
+  <p id="message" role="status">Sign in with the account you save your projects to in the PDF Camera x app.</p>
+  <div id="signin">
+    <button data-source="google">Sign in with Google</button>
+    <button data-source="microsoft">Sign in with Microsoft</button>
+  </div>
+  <p><a href="?demo">Try it with sample projects</a></p>
+  <p class="fine">This page only looks. It can't change or delete your projects, and your files don't pass through us. <a href="../privacy.html">Privacy policy</a></p>
+</section>
+<main id="main" hidden>
+  <nav id="list" aria-label="Projects"></nav>
+  <article id="project" tabindex="-1">
+    <div id="tab"><button id="back">All projects</button><h2 id="customer"></h2></div>
+    <div id="folder">
+      <p id="about"></p>
+      <div id="groups"></div>
+    </div>
+  </article>
+</main>
+<dialog id="viewer" aria-labelledby="title">
+  <div id="bar">
+    <h2 id="title"></h2>
+    <button id="print">Print</button>
+    <button id="download">Download</button>
+    <button id="close">Close</button>
+  </div>
+  <div id="stage"></div>
+  <div id="turn"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div>
+</dialog>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script type="module" src="app.js?v=20261226"></script>
+</body>
+</html>
