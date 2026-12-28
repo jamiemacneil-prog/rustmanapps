@@ -4100,22 +4100,22 @@
     { id: 'g3', label: 'Heating & Cooling', images: [page('guide-heating.svg', '03. Heating and cooling')] }];
   const photos = [['photo-furnace.jpg', '01. High-efficiency furnace', 'Furnaces'], ['photo-ac.jpg', '02. New air conditioner', 'Air Conditioning'],
     ['photo-tank.jpg', '03. Tank water heater', 'Tanks'], ['photo-panel.jpg', '04. Electrical panel', 'Electrical']].map(p => ({ id: p[0], name: p[1], group: p[2], v: 1 }));
-  const rebates = [{ id: 'rebate-hesp.svg', name: '01. HESP', label: 'HESP', v: 1 }, { id: 'rebate-hpgr.svg', name: '02. HPGR', label: 'HPGR', v: 1 }];
+  const rebates = [{ id: 'rebate-hrsp.webp', name: '01. HRSP', label: 'HRSP', v: 1 }, { id: 'rebate-nhpr.webp', name: '02. NHPR', label: 'NHPR', v: 1 }];
   const KEY = 'cc_demo_quotes_v1';
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const read = () => { try { return JSON.parse((localStorage.getItem(KEY) || 'null').replace(/"hesp":/g, '"hrsp":')); } catch (e) { return null; } };
   const write = l => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} };
   function seeds() {
     const day = 864e5, now = Date.now();
     const quote = (n, ago, note, models, progId, rebate) => {
       const cart = models.map(m => Object.assign({}, eq.find(e => e.model === m), { qty: 1 }));
-      const p = programs.find(x => x.id === progId), reb = Object.assign({ hesp: 0, nhp: 0 }, rebate);
+      const p = programs.find(x => x.id === progId), reb = Object.assign({ hrsp: 0, nhp: 0 }, rebate);
       const q = computeQuote(cart, p, reb), at = now - ago * day;
       return { id: 'demo-' + n, createdAt: at, updatedAt: at, customer: customers[n], note: note, advisor: 'Sam Demo', cart: cart, program: p, rebates: reb,
         options: [null, null, null], overpayment: null, shareUrl: '', followUp: null,
         summary: { items: cart.map(c => c.model), lender: p.lender, program: p.label, financed: q.financed, monthly: q.monthly, total: q.total, rebate: q.rebate } };
     };
     return [
-      quote(0, 1, 'Wants it done before the cold weather', ['Heat Pump: Borealis - Cold Climate Heat Pump - 2 ton + Furnace: Borealis - 70k', 'Bundle: 12 yrs parts & labor Borealis', 'Borealis - Smart Thermostat - White'], 'harbour_0_8_25_60_180', { hesp: 2000 }),
+      quote(0, 1, 'Wants it done before the cold weather', ['Heat Pump: Borealis - Cold Climate Heat Pump - 2 ton + Furnace: Borealis - 70k', 'Bundle: 12 yrs parts & labor Borealis', 'Borealis - Smart Thermostat - White'], 'harbour_0_8_25_60_180', { hrsp: 2000 }),
       quote(1, 3, 'Family of five, runs out of hot water', ['Clearbrook - Tankless - Recirculating', 'Tankless: 10 yrs parts & labor', 'Clearbrook - 45K - Water Softener'], 'cedar_0_8_75_60_120'),
       quote(2, 8, 'Call back in spring', ['Voltara - 20kW Generator', 'Generator: 10 yrs parts & labor warranty'], 'harbour_2_0_36_36')];
   }
@@ -4159,7 +4159,7 @@
 <div id="demoCard" role="dialog" aria-modal="true" aria-labelledby="demoH"><div>
 <img src="media/rustman.svg" alt="Rust Man Apps">
 <h1 id="demoH">Try ComfortCalc</h1>
-<p>Build a quote and see how it works. Every screen has a short video that shows you how. The products, prices, lenders, rebates and customers are all made up.</p>
+<p>Build a quote and see how it works. Every screen has a short video that shows you how. The products, prices, lenders and customers are all made up. The HRSP and NHPR rebate programs are real; check the details before you apply.</p>
 <p>Nothing you type leaves this device, and no emails are sent.</p>
 <div class="row"><button type="button" onclick="demoStart(false)">Start the demo</button><button type="button" class="alt" onclick="demoStart(true)">Take the 1-minute tour</button></div>
 </div></div>
@@ -5439,14 +5439,14 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
       activeCategory: 'All',
       searchQuery: '',
       cart: [],
-      rebates: { hesp: 0, nhp: 0 }
+      rebates: { hrsp: 0, nhp: 0 }
     };
     const REBATE_HOME = /heat\s*pump|bundle|all\s*elec/i;
     const REBATES = [
-      { key: 'hesp', name: 'Home Energy Savings Program (HESP)', short: 'HESP',
-        quick: [400, 1000, 1500, 2000] },
-      { key: 'nhp', name: 'Heat Pump Rebate', short: 'Heat Pump Rebate',
-        quick: [1500, 3000] }
+      { key: 'hrsp', name: 'Home Renovation Savings (HRSP)', short: 'HRSP',
+        quick: [1000, 1500, 2000, 2500, 3000, 3750, 4000, 5000] },
+      { key: 'nhp', name: 'National Heat Pump Rebate', short: 'Heat Pump Rebate',
+        quick: [2000, 10000] }
     ];
     function money(v) {
       const n = (isNaN(v) || !isFinite(v)) ? 0 : v;
@@ -6784,7 +6784,18 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
     }
     const GUIDE_HOTSPOTS = [{ match: /water heaters/i, spots: [{"x": 0.0375, "y": 0.21, "w": 0.29583, "h": 0.7, "kicker": "Standard tank", "title": "Standard Tank Water Heater", "src": "ComfortCalc demo", "sub": "Top reasons to choose it (sample)", "reasons": [["Lowest price", "The least to spend up front."], ["Dependable", "Simple, proven technology."], ["Easy to service", "Parts are easy to find."]]}, {"x": 0.35208, "y": 0.21, "w": 0.29583, "h": 0.7, "kicker": "Heat pump tank", "title": "Heat Pump Water Heater", "src": "ComfortCalc demo", "sub": "Top reasons to choose it (sample)", "reasons": [["Low running cost", "Moves heat from the air instead of making it."], ["Dries the basement", "Takes some humidity out of the air."], ["Rebate", "May qualify. The rebate is paid to the customer after the install."]]}, {"x": 0.66667, "y": 0.21, "w": 0.29583, "h": 0.7, "kicker": "Tankless", "title": "Tankless Water Heater", "src": "ComfortCalc demo", "sub": "Top reasons to choose it (sample)", "reasons": [["Endless hot water", "Back-to-back showers never run cold."], ["Saves space", "Hangs on the wall."], ["Only runs when needed", "No paying to keep a tank hot all day."]]}] },{ match: /heating and cooling/i, spots: [{"x": 0.0375, "y": 0.21, "w": 0.29583, "h": 0.7, "kicker": "Gas furnace", "title": "High-Efficiency Furnace", "src": "ComfortCalc demo", "sub": "Top reasons to choose it (sample)", "reasons": [["Strong heat", "Keeps up on the coldest nights."], ["Two-stage", "Runs gently on low most of the time."], ["Pairs with A/C", "One system for the whole year."]]}, {"x": 0.35208, "y": 0.21, "w": 0.29583, "h": 0.7, "kicker": "Heat pump", "title": "Cold-Climate Heat Pump", "src": "ComfortCalc demo", "sub": "Top reasons to choose it (sample)", "reasons": [["Heats and cools", "One outdoor unit for every season."], ["Efficient", "Moves heat instead of making it."], ["Quiet", "Variable speed, no on and off blasts."]]}, {"x": 0.66667, "y": 0.21, "w": 0.29583, "h": 0.7, "kicker": "Hybrid", "title": "Hybrid System", "src": "ComfortCalc demo", "sub": "Top reasons to choose it (sample)", "reasons": [["Best of both", "The heat pump does most of the work."], ["Backup built in", "The furnace takes over in deep cold."], ["Cheaper fuel", "Uses whichever costs less that day."]]}] }];
     let guideSpotList = [];
-    const REBATE_BOXES = [{ match: /hesp|hpgr/i, boxes: [{name:"Who can get it?",x:0.0375,y:0.23,w:0.29583,h:0.66},{name:"How much money back?",x:0.35208,y:0.23,w:0.29583,h:0.66},{name:"How does it work?",x:0.66667,y:0.23,w:0.29583,h:0.66}] }];
+    const REBATE_BOXES = [
+      { match: /hrsp/i, boxes: [
+        { name: 'Who can get it?', x: .02671, y: .32116, w: .25824, h: .54534 },
+        { name: 'How much money back?', x: .29742, y: .32116, w: .33838, h: .54534 },
+        { name: 'How does it work?', x: .64826, y: .32116, w: .32502, h: .54534 }
+      ] },
+      { match: /nhpr/i, boxes: [
+        { name: 'Who can get it?', x: .02701, y: .34887, w: .25764, h: .50882 },
+        { name: 'How much money back?', x: .29771, y: .34887, w: .31107, h: .50882 },
+        { name: 'How does it work?', x: .62185, y: .34887, w: .35114, h: .50882 }
+      ] }
+    ];
     function renderGuideHotspots(img, name) {
       const box = document.getElementById('guideImageContainer');
       const old = document.getElementById('guideHotspots');
@@ -8317,7 +8328,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
     }
     function clearCart() {
       state.cart = [];
-      state.rebates = { hesp: 0, nhp: 0 };
+      state.rebates = { hrsp: 0, nhp: 0 };
       renderGrid();
       renderCartStrip();
       recalc();
@@ -8350,7 +8361,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
         const item = findEquip(c.model, c.category);
         return item ? Object.assign({}, item, { qty: c.qty || 1 }) : null;
       }).filter(Boolean);
-      state.rebates = Object.assign({ hesp: 0, nhp: 0 }, w.rebates || {});
+      state.rebates = Object.assign({ hrsp: 0, nhp: 0 }, w.rebates || {});
       return state.cart.length > 0 || REBATES.some(r => Number(state.rebates[r.key]) > 0);
     }
     function recalc() {
@@ -8422,7 +8433,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
     function isDocOnlyItem(c) {
       return /insurance|rebate/i.test((c && c.category) || '') ||
         /^\s*(wsib|tssa|coi|certificate of insurance)\b/i.test(String((c && c.model) || '')) ||
-        /^\s*(hesp|hpgr)\s*$/i.test(String((c && c.model) || ''));
+        /^\s*(hrsp|nhpr)\s*$/i.test(String((c && c.model) || ''));
     }
     const REVIEW_FEATURE_RE = /^\s*(?!\d+\s*\.)(?!.*\s\+\s)([^:]{2,30}):\s+(.+)$/;
     const REVIEW_FEATURE_ALIASES = { ro: 'reverse osmosis' };
@@ -8871,7 +8882,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
       });
       if (prog) { state.activeProgram = prog; state.activeLender = prog.lender; }
       state.openProgramGroup = null;
-      state.rebates = Object.assign({ hesp: 0, nhp: 0 }, (q && q.rebates) || {});
+      state.rebates = Object.assign({ hrsp: 0, nhp: 0 }, (q && q.rebates) || {});
     }
     function refreshCalc() {
       renderLenders();
@@ -8884,7 +8895,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
       if (activeTier === i) return;
       setActiveTier(i);
       if (quoteOptions[i]) applyQuoteToCalc(quoteOptions[i]);
-      else { state.cart = []; state.rebates = { hesp: 0, nhp: 0 }; }
+      else { state.cart = []; state.rebates = { hrsp: 0, nhp: 0 }; }
       refreshCalc();
     }
     function landOnTier() {
@@ -8932,7 +8943,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
       saveOptionsStore();
       if (activeTier === i) {
         state.cart = [];
-        state.rebates = { hesp: 0, nhp: 0 };
+        state.rebates = { hrsp: 0, nhp: 0 };
         refreshCalc();
       } else {
         renderLenders();
@@ -8952,7 +8963,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
       state.activeProgram = prog;
       state.activeLender = prog.lender;
       state.openProgramGroup = null;
-      state.rebates = Object.assign({ hesp: 0, nhp: 0 }, opt.rebates || {});
+      state.rebates = Object.assign({ hrsp: 0, nhp: 0 }, opt.rebates || {});
       renderLenders();
       renderPrograms();
       renderGrid();
@@ -9263,7 +9274,7 @@ try { if (sessionStorage.getItem('cc_demo_seen')) document.getElementById('demoC
         state.activeLender = prog.lender;
       }
       state.openProgramGroup = null;
-      state.rebates = Object.assign({ hesp: 0, nhp: 0 }, rec.rebates || {});
+      state.rebates = Object.assign({ hrsp: 0, nhp: 0 }, rec.rebates || {});
       quoteOptions = (Array.isArray(rec.options) && rec.options.length === 3) ? rec.options : [null, null, null];
       saveOptionsStore();
       updateOptionsButton();
