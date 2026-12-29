@@ -2,7 +2,7 @@
 // The client ID is public by design; it only works from this site's address. It belongs to the same Google
 // Cloud project as the phone apps, which is what lets this page see the files the app made, and no others.
 const CLIENT_ID = "133012910218-asog1h6grvdmbdjcj7d52977gcbo812t.apps.googleusercontent.com";
-import { PROJECT_FILE, unpack } from "./crew.js?v=20261229";
+import { PROJECT_FILE, unpack } from "./crew.js?v=20261229b";
 // Google's file list for "Add crew projects". The key is public by design too: it only opens that list, only from this site.
 const PICKER_KEY = "AIzaSyD2zMw4bwWcfbMWUulediOrAsh4mgVmE7k", PROJECT_NUMBER = "133012910218";
 const FOLDER = "application/vnd.google-apps.folder";
@@ -84,10 +84,11 @@ export async function addCrew() {
     document.head.append(s);
   }).catch(() => { throw new Error("Google's file list couldn't load. Check your connection."); });
   const { picker } = google;
+  // No setOwnedByMe here: with it, Google leaves out everything inside a shared Team Projects folder.
   // Google's list has no tick boxes: a click picks one project, and a key held down picks more
   const more = matchMedia("(pointer: coarse)").matches ? "" : ` Hold ${/Mac/.test(navigator.platform) ? "Command" : "Ctrl"} to pick more.`;
   return new Promise(done => new picker.PickerBuilder()
-    .addView(new picker.DocsView(picker.ViewId.DOCS).setMimeTypes(PROJECT_FILE).setOwnedByMe(false).setMode(picker.DocsViewMode.LIST))
+    .addView(new picker.DocsView(picker.ViewId.DOCS).setMimeTypes(PROJECT_FILE).setMode(picker.DocsViewMode.LIST))
     .enableFeature(picker.Feature.MULTISELECT_ENABLED)
     .setTitle(`Click a project, then press Select.${more}`)
     .setOAuthToken(token).setDeveloperKey(PICKER_KEY).setAppId(PROJECT_NUMBER).setOrigin(location.origin)

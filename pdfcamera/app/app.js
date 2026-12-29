@@ -1,7 +1,7 @@
-import { GROUPS, describe, inOrder, split } from "./files.js?v=20261229";
-import { crewFolders, forgetFolder, readLink, saveFolder } from "./crew.js?v=20261229";
-import * as google from "./google.js?v=20261229";
-import * as microsoft from "./onedrive.js?v=20261229";
+import { GROUPS, describe, inOrder, split } from "./files.js?v=20261229b";
+import { crewFolders, forgetFolder, readLink, saveFolder } from "./crew.js?v=20261229b";
+import * as google from "./google.js?v=20261229b";
+import * as microsoft from "./onedrive.js?v=20261229b";
 
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => {
@@ -295,5 +295,5 @@ function takeLink() {
 }
 
 takeLink();
-if (new URLSearchParams(location.search).has("demo")) start((await import("./demo.js?v=20261229")).default);
+if (new URLSearchParams(location.search).has("demo")) start((await import("./demo.js?v=20261229b")).default);
 else try { if (await microsoft.finishSignIn()) start(microsoft); } catch (e) { $("message").textContent = e.message; }
