@@ -8,18 +8,20 @@
 <title>PDF Camera x: your projects</title>
 <link rel="icon" href="../../images/pdf-camera.png">
 <link rel="apple-touch-icon" href="../../images/pdf-camera.png">
-<link rel="stylesheet" href="style.css?v=20261226">
+<link rel="stylesheet" href="style.css?v=20261228">
 </head>
 <body>
 <header>
   <a href="../" aria-label="About PDF Camera x"><img src="../../images/pdf-camera.png" alt="" width="44" height="44"></a>
   <h1>PDF Camera x <small>by Rust Man Apps</small></h1>
   <input id="search" type="search" placeholder="Search by customer or address" aria-label="Search by customer or address" hidden>
+  <button id="add" hidden>Add crew projects</button>
   <button id="account" hidden>Sign out</button>
 </header>
+<p id="notice" role="status" hidden></p>
 <section id="welcome">
   <h2>Your projects, on your computer</h2>
-  <p id="message" role="status">Sign in with the account you save your projects to in the PDF Camera x app.</p>
+  <p id="message" role="status">Sign in with the account you save your projects to in the PDF Camera x app, or the one your crew shares projects with.</p>
   <div id="signin">
     <button data-source="google">Sign in with Google</button>
     <button data-source="microsoft">Sign in with Microsoft</button>
@@ -47,7 +49,16 @@
   <div id="stage"></div>
   <div id="turn"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div>
 </dialog>
+<dialog id="crew" aria-labelledby="crew-title">
+  <h2 id="crew-title">Add crew projects</h2>
+  <p>Paste the link your crew member sent you from the app (Settings, My Manager). You add each person once. Their new projects then show up by themselves.</p>
+  <input id="crew-link" type="url" placeholder="https://rustmanapps.com/pdfcamera/app/#crew=…" aria-label="Link from your crew member">
+  <p id="crew-error" role="alert"></p>
+  <button id="crew-add">Add</button> <button id="crew-close">Close</button>
+  <div id="crew-list"></div>
+  <p class="fine">Microsoft will ask you to let this page read files shared with you. A work account may need your company's approval.</p>
+</dialog>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<script type="module" src="app.js?v=20261226"></script>
+<script type="module" src="app.js?v=20261228"></script>
 </body>
 </html>

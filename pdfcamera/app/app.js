@@ -1,6 +1,7 @@
-import { GROUPS, describe, inOrder, split } from "./files.js?v=20261226";
-import * as google from "./google.js?v=20261226";
-import * as microsoft from "./onedrive.js?v=20261226";
+import { GROUPS, describe, inOrder, split } from "./files.js?v=20261228";
+import { crewFolders, forgetFolder, readLink, saveFolder } from "./crew.js?v=20261228";
+import * as google from "./google.js?v=20261228";
+import * as microsoft from "./onedrive.js?v=20261228";
 
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => {
@@ -29,10 +30,11 @@ async function start(from) {
   } catch (e) {
     return signedOut(e.signedOut ? e.message : "Couldn't load your projects. " + e.message);
   }
-  if (!projects.length) return signedOut("No PDF Camera x projects in this account. Save a project to it from the app, or sign in with a different account.");
   $("welcome").hidden = true;
   $("main").hidden = $("search").hidden = false;
   $("account").hidden = !source.signOut;
+  $("add").hidden = !source.addCrew && source !== microsoft;
+  notice(source.problems?.length ? "Some crew projects couldn't be opened. The folder may not be shared with this account any more." : wantCrew && source === google ? "Press Add crew projects, then tick the ones to see. New projects need one tick each." : "");
   route();
 }
 
@@ -44,7 +46,9 @@ function signedOut(text) {
   history.replaceState(null, "", location.pathname + location.search);
   $("search").value = "";
   for (const id of ["list", "groups", "customer", "about"]) $(id).replaceChildren();
-  $("main").hidden = $("search").hidden = $("account").hidden = true;
+  freePictures();
+  notice("");
+  $("main").hidden = $("search").hidden = $("account").hidden = $("add").hidden = true;
   $("welcome").hidden = $("signin").hidden = false;
   $("message").textContent = text;
 }
@@ -55,23 +59,26 @@ function drawList() {
   list.replaceChildren();
   let month = null;
   for (const p of projects) {
-    if (!words.every(w => p.name.toLowerCase().includes(w))) continue;
+    if (!words.every(w => (p.name + " " + (p.crew || "")).toLowerCase().includes(w))) continue;
     const m = date(p.modified, { month: "long", year: "numeric" });
     if (m !== month) list.append(el("h3", month = m));
     const b = el("button");
     b.append(el("strong", p.customer));
     if (p.address) b.append(el("span", p.address));
+    if (p.crew) b.append(el("span", "From " + p.crew, "crew"));
     b.append(el("span", "Saved " + date(p.modified, { month: "short", day: "numeric" })));
     b.setAttribute("aria-current", p === current);
     b.onclick = () => { location.hash = p.id; };
     list.append(b);
   }
-  if (!list.children.length) list.append(el("p", "No customer or address matches."));
+  if (!list.children.length) list.append(el("p", projects.length ? "No customer or address matches." : "No projects in this account yet. Save one from the app, press Add crew projects to see your crew's, or sign in with a different account."));
 }
 
 /** The address bar says which project is open, so the browser's Back button works. */
 function route() {
-  if (!source || !projects.length) return;
+  if (!source) return;
+  $("project").hidden = !projects.length;
+  if (!projects.length) return drawList();
   const p = projects.find(p => p.id === decodeURIComponent(location.hash.slice(1)));
   if ($("viewer").open) $("viewer").close();
   $("main").classList.toggle("open", !!p);
@@ -86,11 +93,17 @@ async function open(p) {
   $("about").textContent = "Loading…";
   $("groups").replaceChildren();
   $("folder").scrollTop = 0;
+  freePictures();
   try {
-    const found = (await source.files(p)).map(describe).filter(Boolean).sort(inOrder);
+    const found = (await source.files(p)).map(f => f.group ? f : describe(f)).filter(Boolean).sort(inOrder);
     if (current !== p) return;
     files = found;
-    $("about").textContent = `${p.address ? p.address + ". " : ""}Saved ${date(p.modified, { dateStyle: "long" })}, ${files.length === 1 ? "1 file" : files.length + " files"}.`;
+    $("about").textContent = `${p.address ? p.address + ". " : ""}${p.crew ? "From " + p.crew + ". " : ""}Saved ${date(p.modified, { dateStyle: "long" })}, ${files.length === 1 ? "1 file" : files.length + " files"}.`;
+    if (p.folder) {
+      const a = el("a", "Open the folder in Google Drive");
+      a.href = p.folder; a.target = "_blank"; a.rel = "noopener";
+      $("about").append(" These are the photos and scans. PDFs, drawings and forms are in the folder. ", a);
+    }
     drawGroups();
   } catch (e) {
     if (current !== p) return;
@@ -122,8 +135,13 @@ function drawGroups() {
   if (!files.length) $("groups").append(el("p", "This project's folder has no photos or documents in it.", "group"));
 }
 
+// Crew projects from Google arrive as one file, so their pictures are already here
+let pictures = [];
+function freePictures() { pictures.forEach(u => URL.revokeObjectURL(u)); pictures = []; }
+
 const picture = async (box, file) => {
-  const url = await source.thumb(file).catch(() => null);
+  if (file.blob && !file.small) pictures.push(file.small = URL.createObjectURL(file.blob));
+  const url = file.small || await source.thumb(file).catch(() => null);
   if (!url) return;
   const img = el("img");
   img.alt = "";
@@ -155,7 +173,7 @@ async function view(file) {
   viewing = file;
   clear();
   const all = order(), at = all.indexOf(file);
-  $("title").textContent = file.title;
+  $("title").textContent = file.note ? `${file.title} (${file.note})` : file.title;
   $("count").textContent = `${at + 1} of ${all.length}`;
   $("prev").disabled = at === 0;
   $("next").disabled = at === all.length - 1;
@@ -219,7 +237,7 @@ $("print").onclick = () => {
 
 $("search").oninput = drawList;
 $("back").onclick = () => { location.hash = ""; };
-onhashchange = route;
+onhashchange = () => { takeLink(); route(); };
 small.onchange = route;
 const SOURCES = { google, microsoft };
 $("signin").onclick = async e => {
@@ -230,5 +248,52 @@ $("signin").onclick = async e => {
 };
 $("account").onclick = () => signedOut("You're signed out.");
 
-if (new URLSearchParams(location.search).has("demo")) start((await import("./demo.js?v=20261226")).default);
+/* ---------- Crew projects ---------- */
+
+let wantCrew = false;
+function notice(text) { $("notice").textContent = text; $("notice").hidden = !text; }
+
+$("add").onclick = async () => {
+  if (source === microsoft) { drawCrew(); $("crew").showModal(); return; }
+  const from = source;
+  $("add").disabled = true;
+  try { if (await from.addCrew() && source === from) { wantCrew = false; await start(from); } }
+  catch (e) { notice(e.message); }
+  finally { $("add").disabled = false; }
+};
+
+function drawCrew() {
+  $("crew-error").textContent = "";
+  $("crew-list").replaceChildren(...crewFolders().map(f => {
+    const row = el("p", f.name || "Crew folder"), b = el("button", "Remove");
+    b.onclick = () => { forgetFolder(f); drawCrew(); start(microsoft); };
+    row.append(b);
+    return row;
+  }));
+}
+$("crew-close").onclick = () => $("crew").close();
+$("crew-add").onclick = async () => {
+  const link = readLink($("crew-link").value);
+  if (link?.cloud !== "microsoft") {
+    $("crew-error").textContent = link ? "That link is for Google Drive. Sign out, then sign in with Google." : "That isn't a crew link. In the app, your crew member opens Settings, My Manager, and sends it to you.";
+    return;
+  }
+  saveFolder({ drive: link.drive, item: link.item });
+  $("crew-add").disabled = true;
+  await microsoft.signIn(); // asks for the wider permission, and comes back here
+};
+
+/** Someone opened a link from their crew. */
+function takeLink() {
+  const link = readLink(location.hash);
+  if (!link) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  if (link.cloud === "microsoft") saveFolder({ drive: link.drive, item: link.item });
+  wantCrew = true;
+  const text = `Your crew shared projects with you. Sign in with the ${link.cloud === "google" ? "Google" : "Microsoft"} account they were shared with.`;
+  if (source) signedOut(text); else $("message").textContent = text;
+}
+
+takeLink();
+if (new URLSearchParams(location.search).has("demo")) start((await import("./demo.js?v=20261228")).default);
 else try { if (await microsoft.finishSignIn()) start(microsoft); } catch (e) { $("message").textContent = e.message; }
