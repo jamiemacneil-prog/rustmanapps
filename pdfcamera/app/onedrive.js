@@ -2,7 +2,7 @@
 // Files.Read.All (also files shared with the person) once they have added a crew folder.
 // The client ID is public by design; Microsoft only sends sign-ins back to this page's address.
 const CLIENT_ID = "1f70ee06-b51c-4938-913d-02432a336958";
-import { crewFolders, saveFolder } from "./crew.js?v=20261228";
+import { crewFolders, saveFolder } from "./crew.js?v=20261229";
 const LOGIN = "https://login.microsoftonline.com/common/oauth2/v2.0/";
 const scope = () => crewFolders().length ? "Files.Read.All" : "Files.Read";
 const GRAPH = "https://graph.microsoft.com/v1.0/", MINE = "me/drive/";

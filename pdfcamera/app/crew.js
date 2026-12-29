@@ -2,7 +2,7 @@
 //
 // OneDrive: the crew member's "Team Projects" folder is opened by its address. The app sends that address in a link,
 // "#crew=<drive>/<folder>", and this browser remembers it. It opens nothing for anyone the folder isn't shared with.
-// Google Drive: this page may only open files the person ticks in Google's own list, one per project. Each is the whole
+// Google Drive: this page may only open files the person picks in Google's own list, one per project. Each is the whole
 // project in one file, "<name> - Open in PDF Camera.pdfcamera", made by the app (shared_open.js there).
 const KEY = "crew-folders", ID = /^[\w!.$-]{1,200}$/;
 export const PROJECT_FILE = "application/vnd.pdfcamera";

@@ -1,7 +1,7 @@
-import { GROUPS, describe, inOrder, split } from "./files.js?v=20261228";
-import { crewFolders, forgetFolder, readLink, saveFolder } from "./crew.js?v=20261228";
-import * as google from "./google.js?v=20261228";
-import * as microsoft from "./onedrive.js?v=20261228";
+import { GROUPS, describe, inOrder, split } from "./files.js?v=20261229";
+import { crewFolders, forgetFolder, readLink, saveFolder } from "./crew.js?v=20261229";
+import * as google from "./google.js?v=20261229";
+import * as microsoft from "./onedrive.js?v=20261229";
 
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => {
@@ -34,7 +34,7 @@ async function start(from) {
   $("main").hidden = $("search").hidden = false;
   $("account").hidden = !source.signOut;
   $("add").hidden = !source.addCrew && source !== microsoft;
-  notice(source.problems?.length ? "Some crew projects couldn't be opened. The folder may not be shared with this account any more." : wantCrew && source === google ? "Press Add crew projects, then tick the ones to see. New projects need one tick each." : "");
+  notice(source.problems?.length ? "Some crew projects couldn't be opened. The folder may not be shared with this account any more." : wantCrew && source === google ? "Press Add crew projects, then pick the ones to see. Each new project needs to be picked once." : "");
   route();
 }
 
@@ -295,5 +295,5 @@ function takeLink() {
 }
 
 takeLink();
-if (new URLSearchParams(location.search).has("demo")) start((await import("./demo.js?v=20261228")).default);
+if (new URLSearchParams(location.search).has("demo")) start((await import("./demo.js?v=20261229")).default);
 else try { if (await microsoft.finishSignIn()) start(microsoft); } catch (e) { $("message").textContent = e.message; }
